@@ -18,7 +18,6 @@ if __name__ == '__main__':
     queue.add_task(task4)
 
     print(f"Количество задач в очереди (проверка __len__): {len(queue)}\n")
-
     print("1. ПРОТОКОЛ ИТЕРАЦИИ (ЦИКЛ FOR)")
     for task in queue:
         print(f"- {task.summary}")
@@ -41,5 +40,5 @@ if __name__ == '__main__':
     print("\n4. СОВМЕСТИМОСТЬ СО СТАНДАРТНЫМИ ФУНКЦИЯМИ")
     done_tasks_list = list(queue.filter_by_status(TaskStatus.DONE))
     print(f"Количество завершенных задач (через list): {len(done_tasks_list)}")
-    total_priority = sum(task.priority for task in queue)
+    total_priority = sum(queue)
     print(f"Сумма приоритетов всех задач: {total_priority}")

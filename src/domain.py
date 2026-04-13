@@ -15,6 +15,17 @@ class Task:
         self.priority = priority
         self.state = TaskStatus.NEW
 
+    def __add__(self, other) -> int:
+        if isinstance(other, Task):
+            return self.priority + other.priority
+        if isinstance(other, int):
+            return self.priority + other
+        return NotImplemented
+
+    def __radd__(self, other) -> int:
+        if isinstance(other, int):
+            return other + self.priority
+        return NotImplemented
     @property
     def id(self) -> int:
         return self._id

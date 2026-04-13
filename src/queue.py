@@ -32,6 +32,7 @@ class TaskQueue:
     def __len__(self) -> int:
         return len(self._tasks)
 
+
     def filter_by_status(self, status: TaskStatus) -> Iterator[Task]:
         for task in self:
             if task.state == status:
